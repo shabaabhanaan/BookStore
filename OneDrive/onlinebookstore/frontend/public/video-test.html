@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Video Test</title>
+    <style>
+        body { margin: 0; padding: 20px; background: #222; color: white; font-family: Arial, sans-serif; }
+        .video-container { position: relative; width: 100%; height: 400px; background: #000; margin: 20px 0; }
+        .test-video { width: 100%; height: 100%; object-fit: cover; }
+        .info { background: #333; padding: 10px; margin: 10px 0; border-radius: 5px; }
+    </style>
+</head>
+<body>
+    <h1>Video Background Test</h1>
+    
+    <div class="info">
+        <h3>Test 1: Online Video (Pexels)</h3>
+        <div class="video-container">
+            <video class="test-video" autoplay muted loop playsInline controls>
+                <source src="https://videos.pexels.com/video-files/4778336/4778336-uhd_2560_1440_25fps.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+        </div>
+    </div>
+    
+    <div class="info">
+        <h3>Test 2: Local Video</h3>
+        <div class="video-container">
+            <video class="test-video" autoplay muted loop playsInline controls>
+                <source src="/videos/hero-video.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+        </div>
+    </div>
+    
+    <div class="info">
+        <h3>Test 3: Full Background Style (like hero section)</h3>
+        <div style="position: relative; width: 100%; height: 60vh; overflow: hidden;">
+            <video style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover;" 
+                   autoplay muted loop playsInline>
+                <source src="https://videos.pexels.com/video-files/4778336/4778336-uhd_2560_1440_25fps.mp4" type="video/mp4">
+                <source src="/videos/hero-video.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+            <div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; 
+                        background: linear-gradient(135deg, rgba(102, 126, 234, 0.7) 0%, rgba(118, 75, 162, 0.5) 50%, rgba(102, 126, 234, 0.7) 100%);
+                        display: flex; align-items: center; justify-content: center;">
+                <div style="text-align: center; color: white;">
+                    <h2>This should show video behind text</h2>
+                    <p>If you see this over video, it's working!</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="info">
+        <p><strong>Instructions:</strong></p>
+        <ul>
+            <li>Check if Test 1 (online video) plays automatically</li>
+            <li>Check if Test 2 (your local video) plays</li>
+            <li>Check if Test 3 shows video as background with text overlay</li>
+            <li>Open browser console to see any error messages</li>
+        </ul>
+        <p><strong>Access this test:</strong> <a href="/video-test.html" style="color: #4CAF50;">http://localhost:3000/video-test.html</a></p>
+    </div>
+    
+    <script>
+        // Log video events for debugging
+        document.querySelectorAll('video').forEach((video, index) => {
+            video.addEventListener('loadstart', () => console.log(`Video ${index + 1}: Load started`));
+            video.addEventListener('canplay', () => console.log(`Video ${index + 1}: Can play`));
+            video.addEventListener('play', () => console.log(`Video ${index + 1}: Started playing`));
+            video.addEventListener('error', (e) => console.error(`Video ${index + 1} error:`, e.target.error));
+        });
+    </script>
+</body>
+</html>

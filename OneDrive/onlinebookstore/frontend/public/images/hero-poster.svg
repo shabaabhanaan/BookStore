@@ -1,0 +1,93 @@
+<svg width="1920" height="1080" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="heroGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#667eea;stop-opacity:1" />
+      <stop offset="50%" style="stop-color:#764ba2;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#667eea;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="overlayGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#000000;stop-opacity:0.4" />
+      <stop offset="100%" style="stop-color:#000000;stop-opacity:0.2" />
+    </linearGradient>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="4" result="coloredBlur"/>
+      <feMerge> 
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <pattern id="dots" patternUnits="userSpaceOnUse" width="100" height="100">
+      <circle cx="50" cy="50" r="2" fill="rgba(255,255,255,0.1)"/>
+    </pattern>
+  </defs>
+  
+  <!-- Background -->
+  <rect width="1920" height="1080" fill="url(#heroGradient)"/>
+  
+  <!-- Dot pattern overlay -->
+  <rect width="1920" height="1080" fill="url(#dots)" opacity="0.3"/>
+  
+  <!-- Dark overlay for text readability -->
+  <rect width="1920" height="1080" fill="url(#overlayGradient)"/>
+  
+  <!-- Central content area -->
+  <g transform="translate(960, 540)">
+    <!-- Play button circle -->
+    <circle cx="0" cy="0" r="80" fill="rgba(255,255,255,0.9)" filter="url(#glow)">
+      <animate attributeName="r" values="75;85;75" dur="2s" repeatCount="indefinite"/>
+    </circle>
+    
+    <!-- Play triangle -->
+    <polygon points="-20,-25 -20,25 30,0" fill="#667eea">
+      <animateTransform 
+        attributeName="transform" 
+        attributeType="XML" 
+        type="scale" 
+        values="1;1.1;1" 
+        dur="2s" 
+        repeatCount="indefinite"/>
+    </polygon>
+    
+    <!-- Surrounding decorative elements -->
+    <circle cx="-200" cy="-150" r="8" fill="rgba(255,255,255,0.6)">
+      <animate attributeName="cy" values="-150;-170;-150" dur="3s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="180" cy="-120" r="6" fill="rgba(255,255,255,0.5)">
+      <animate attributeName="cy" values="-120;-140;-120" dur="4s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="-160" cy="140" r="10" fill="rgba(255,255,255,0.4)">
+      <animate attributeName="cy" values="140;160;140" dur="5s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="220" cy="110" r="7" fill="rgba(255,255,255,0.5)">
+      <animate attributeName="cy" values="110;130;110" dur="3.5s" repeatCount="indefinite"/>
+    </circle>
+  </g>
+  
+  <!-- Title area -->
+  <text x="960" y="300" font-family="Inter, sans-serif" font-size="72" font-weight="800" fill="white" text-anchor="middle" opacity="0.9">
+    BookStore
+  </text>
+  <text x="960" y="360" font-family="Inter, sans-serif" font-size="32" font-weight="400" fill="rgba(255,255,255,0.8)" text-anchor="middle">
+    Discover Your Next Great Read
+  </text>
+  
+  <!-- Bottom gradient fade -->
+  <defs>
+    <linearGradient id="bottomFade" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#000000;stop-opacity:0" />
+      <stop offset="100%" style="stop-color:#000000;stop-opacity:0.6" />
+    </linearGradient>
+  </defs>
+  <rect x="0" y="800" width="1920" height="280" fill="url(#bottomFade)"/>
+  
+  <!-- Loading indicator -->
+  <g transform="translate(960, 900)">
+    <circle cx="0" cy="0" r="20" fill="none" stroke="rgba(255,255,255,0.3)" stroke-width="2"/>
+    <circle cx="0" cy="0" r="20" fill="none" stroke="white" stroke-width="2" stroke-dasharray="31.416" stroke-dashoffset="31.416">
+      <animate attributeName="stroke-dashoffset" values="31.416;0;31.416" dur="2s" repeatCount="indefinite"/>
+    </circle>
+    <text y="50" font-family="Inter, sans-serif" font-size="14" fill="rgba(255,255,255,0.7)" text-anchor="middle">
+      Loading Video...
+    </text>
+  </g>
+</svg>
